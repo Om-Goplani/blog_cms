@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Categories\CreateCategoryRequest;
 use App\Http\Requests\Categories\UpdateCategoryRequest;
+use App\Http\Requests\Category\CreateCategoryRequest as CategoryCreateCategoryRequest;
 use App\Models\Category;
 use Illuminate\Http\Request;
 
@@ -20,7 +21,7 @@ class CategoriesController extends Controller
     {
         return view('admin.categories.create');
     }
-    public function store(CreateCategoryRequest $request)
+    public function store(CategoryCreateCategoryRequest $request)
     {
         // $data = request()->all();
         // request()->validate([
