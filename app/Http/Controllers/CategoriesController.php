@@ -27,9 +27,11 @@ class CategoriesController extends Controller
         // request()->validate([
         //     'name' => 'required|min:3|max:255'
         // ]);
-
+        $userId = auth()->user()->id;
         Category::create([
-            'name' => $request->name
+            'name' => $request->name,
+            'created_by' => $userId,
+            'last_updated_by'=> $userId
         ]);
 
         session()->flash('success', 'Category created successfully....');
@@ -44,6 +46,7 @@ class CategoriesController extends Controller
     public function update(UpdateCategoryRequest $request, Category $category)
     {
         $category->name = $request->name;
+        $category->last_updated_by = auth()->user()->id;
         $category->save();
 
         session()->flash('success', 'Category updated successfully....');
