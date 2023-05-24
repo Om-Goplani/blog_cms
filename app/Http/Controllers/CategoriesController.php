@@ -3,17 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Categories\CreateCategoryRequest;
 use App\Http\Requests\Categories\UpdateCategoryRequest;
-use App\Http\Requests\Category\CreateCategoryRequest;
 use App\Models\Category;
 use Illuminate\Http\Request;
 
-class categoriesController extends Controller
+class CategoriesController extends Controller
 {
 
     public function index()
     {
-        $categories = Category::latest()->paginate(10);
+        $categories = Category::paginate(20);
         return view('admin.categories.index', compact('categories'));
     }
     public function create()
@@ -34,6 +34,7 @@ class categoriesController extends Controller
         session()->flash('success', 'Category created successfully....');
         return redirect(route('admin.categories.index'));
     }
+
     public function edit(Category $category)
     {
         return view('admin.categories.edit', compact(['category']));
@@ -44,16 +45,23 @@ class categoriesController extends Controller
         $category->name = $request->name;
         $category->save();
 
-        session()->flash('success', 'Category Updated successfully....');
+        session()->flash('success', 'Category updated successfully....');
         return redirect(route('admin.categories.index'));
     }
+
     public function show(string $id)
     {
         //
     }
-    public function destroy(string $id)
-    {
-        //
-    }
 
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Request $request,Category $category)
+    {
+        //TODO: validate if there are post associated with this category then dont delete. else proceed
+        $category->delete();
+        session()->flash('success', 'Category Deleted successfully!');
+        return redirect(route('admin.categories.index'));
+    }
 }
