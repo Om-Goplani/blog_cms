@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Categories\UpdateCategoryRequest;
 use App\Http\Requests\Category\CreateCategoryRequest;
 use App\Models\Category;
 use Illuminate\Http\Request;
@@ -12,7 +13,7 @@ class categoriesController extends Controller
 
     public function index()
     {
-        $categories = Category::latest()->paginate(2);
+        $categories = Category::latest()->paginate(10);
         return view('admin.categories.index', compact('categories'));
     }
     public function create()
@@ -33,27 +34,26 @@ class categoriesController extends Controller
         session()->flash('success', 'Category created successfully....');
         return redirect(route('admin.categories.index'));
     }
+    public function edit(Category $category)
+    {
+        return view('admin.categories.edit', compact(['category']));
+    }
 
+    public function update(UpdateCategoryRequest $request, Category $category)
+    {
+        $category->name = $request->name;
+        $category->save();
+
+        session()->flash('success', 'Category Updated successfully....');
+        return redirect(route('admin.categories.index'));
+    }
     public function show(string $id)
     {
         //
     }
-
-    public function edit(string $id)
-    {
-        //
-    }
-
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
         //
     }
+
 }
