@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BlogsController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoriesController;
@@ -35,8 +36,8 @@ Route::middleware('auth')->group(function () {
         })->name('dashboard');
 
         Route::resource('categories', CategoriesController::class)->except(['show']);
-
         Route::resource('tags', TagsController::class)->except(['show']);
+        Route::resource('blogs', BlogsController::class);
 
     });
 
