@@ -5,6 +5,7 @@ namespace Database\Seeders;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 use App\Models\Category;
+use App\Models\Tag;
 use App\Models\Tags;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -46,7 +47,9 @@ class DatabaseSeeder extends Seeder
         $tags = ['Cricket', 'Python','BGMI'];
 
         foreach($tags as $tag) {
-            Tags::create(['name' => $tag]);
+            Tag::create(['name' => $tag]);
         }
+
+        $this->call(BlogsSeeder::class);
     }
 }
