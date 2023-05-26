@@ -17,7 +17,7 @@
             <table class="table table-bordered">
                 <thead>
                     <th>ID</th>
-                    <th>Name</th>
+                    <th>Image</th>
                     <th>Title</th>
                     <th>Excerpt</th>
                     <th>Category</th>
@@ -28,7 +28,7 @@
                         <tr>
                             <td>{{$blog->id}}</td>
                             <td>
-                                <img src="{{ asset($blog->image_path) }}" alt="{{ $blog->title }}"
+                                <img src="{{ asset('storage/'.$blog->image_path) }}" alt="{{ $blog->title }}"
                                 width="80px">
                             </td>
                             <td> {{ $blog->title }}</td>
