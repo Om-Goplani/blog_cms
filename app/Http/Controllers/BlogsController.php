@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Blogs\CreateBlogRequest;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Blogs\createBlogRequest;
+use App\Http\Requests\Blogs\updateBlogRequest;
 use App\Models\Blog;
-use App\Models\Category;
+use App\Models\category;
 use App\Models\Tag;
 use Illuminate\Http\Request;
 
@@ -16,7 +18,7 @@ class BlogsController extends Controller
     }
 
     public function create() {
-        $categories = Category::all();
+        $categories = category::all();
         $tags = Tag::all();
 
         return view('admin.blogs.create', compact([
@@ -25,20 +27,47 @@ class BlogsController extends Controller
         ]));
     }
 
-    public function store(CreateBlogRequest $request) {
-        // image upload and return the name of the file which will be created
+    public function store(createBlogRequest $request) {
+        // Image Upload and return the name of the file which will be created
         $image_path = $request->file('image')->store('blogs');
         $data = $request->only(['title', 'excerpt', 'body', 'category_id', 'published_at']);
 
         $data = array_merge($data, [
-            'image_path'=>$image_path,
+            'image_path' => $image_path,
             'user_id'=>auth()->user()->id
         ]);
 
         $blog = Blog::create($data);
         $blog->tags()->attach($request->tags);
 
-        session()->flash('sucess', 'Blog Created Successfully!');
+        session()->flash('success', 'Blog Created Successfully..');
+        return redirect(route('admin.blogs.index'));
+    }
+
+    public function edit(Blog $blog) {
+        $categories = category::all();
+        $tags = Tag::all();
+
+        return view('admin.blogs.edit', compact([
+            'categories',
+            'tags',
+            'blog'
+        ]));
+    }
+
+    public function update(updateBlogRequest $request, Blog $blog) {
+        $data = $request->only(['title', 'excerpt', 'body', 'category_id', 'published_at']);
+
+        if($request->hasFile('image')) {
+            $image_path = $request->file('image')->store('blogs');
+            $blog->deleteImage();
+            $data = array_merge($data, ['image_path'=>$image_path]);
+        }
+
+        $blog->update($data);
+        $blog->tags()->sync($request->tags);
+
+        session()->flash('success', 'Blog Updated Successfully..');
         return redirect(route('admin.blogs.index'));
     }
 }
