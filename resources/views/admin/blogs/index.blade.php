@@ -37,7 +37,7 @@
                             <td>
                                 <a href="{{ route('admin.blogs.edit', $blog->id)}}" class="btn btn-primary"><i class="fas fa-pen"></i></a>
 
-                                <button class="btn btn-danger" data-toggle="modal" data-target="#deleteModal" onclick="deleteModalHelper('{{route('admin.blogs.destroy', $blog->id) }}' )">
+                                <button class="btn btn-danger" data-toggle="modal" data-target="#deleteModal" onclick="deleteModalHelper('{{route('admin.blogs.trash', $blog->id) }}' )">
                                     <i class="fa fa-trash"></i>
                                 </button>
                             </td>
@@ -63,12 +63,12 @@
         @method('DELETE')
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="deleteModalLabel">Delete Category..?</h5>
+                <h5 class="modal-title" id="deleteModalLabel">Delete Blog..?</h5>
                 <button class="close" type="button" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">×</span>
                 </button>
             </div>
-            <div class="modal-body">Are you sure you want to delete Category..?</div>
+            <div class="modal-body">Are you sure you want to delete this Blog..?</div>
             <div class="modal-footer">
                 <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
                 <button class="btn btn-primary" type="submit">Delete</button>
