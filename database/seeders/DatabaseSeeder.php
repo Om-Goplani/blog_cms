@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'omgoplani',
             'email' => 'omgoplani8@gmail.com',
             'password' => Hash::make('omgoplani2910'),
+            'role' => 'admin',
 
         ]);
         \App\Models\User::factory(10)->create();
