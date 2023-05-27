@@ -13,6 +13,10 @@ class Blog extends Model
 
     protected $guarded = [];
 
+    protected $casts = [
+        'published_at' => 'datetime',
+    ];
+
     /* Realtionship Methhods */
     public function author() {
         return $this->belongsTo(User::class, 'user_id');
