@@ -12,6 +12,10 @@ use Illuminate\Http\Request;
 class CategoriesController extends Controller
 {
 
+    public function __construct()
+    {
+        $this->middleware(['validateAdmin'])->only(['edit','update','destroy','create']);
+    }
     public function index()
     {
         $categories = Category::paginate(20);
