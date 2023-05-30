@@ -34,4 +34,16 @@ class Blog extends Model
     public function deleteImage() {
         Storage::delete($this->attributes['image_path']);
     }
+
+    public function scopePublished($query) {
+        return $query->where('published_at', '<=',now());
+    }
+
+    public function scopeSearch($query) {
+        $searchParam = request()->search;
+        if($searchParam) {
+            $query = $query->where('title', 'like', "%$searchParam%");
+        }
+        return $query;
+    }
 }

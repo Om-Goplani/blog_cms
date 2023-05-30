@@ -17,7 +17,7 @@ class TagsController extends Controller
     }
     public function index(){
 
-        $tags = Tag::latest()->paginate(2);
+        $tags = Tag::withCount('blogs')->latest('updated_at')->paginate(20);
         return view('admin.tags.index', compact('tags'));
     }
     public function create()
@@ -56,7 +56,10 @@ class TagsController extends Controller
 
     public function destroy(Request $request,Tag $tag)
     {
-        //TODO: validate if there are post associated with this tag then dont delete. else proceed
+        if($tag->blogs->count() > 0) {
+            session()->flash('error', 'tag cannot be deleted as it has posts assosciated');
+            return redirect(route('admin.tags.index'));
+        }
         $tag->delete();
         session()->flash('success', 'Tag Deleted successfully!');
         return redirect(route('admin.tags.index'));

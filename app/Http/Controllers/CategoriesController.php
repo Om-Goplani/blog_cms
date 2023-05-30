@@ -18,7 +18,7 @@ class CategoriesController extends Controller
     }
     public function index()
     {
-        $categories = Category::paginate(20);
+        $categories = Category::withCount('blogs')->latest('updated_at')->paginate(20);
         return view('admin.categories.index', compact('categories'));
     }
     public function create()
@@ -67,7 +67,10 @@ class CategoriesController extends Controller
      */
     public function destroy(Request $request,Category $category)
     {
-        //TODO: validate if there are post associated with this category then dont delete. else proceed
+        if($category->blogs->count() > 0) {
+            session()->flash('error', 'Category cannot be deleted as it has posts assosciated');
+            return redirect(route('admin.categories.index'));
+        }
         $category->delete();
         session()->flash('success', 'Category Deleted successfully!');
         return redirect(route('admin.categories.index'));
