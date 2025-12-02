@@ -40,6 +40,10 @@
                                 <button class="btn btn-danger" data-toggle="modal" data-target="#deleteModal" onclick="deleteModalHelper('{{route('admin.blogs.trash', $blog->id) }}' )">
                                     <i class="fa fa-trash"></i>
                                 </button>
+
+                                <a href="{{ route('admin.blogs.approve', $blog->id)}}" class="btn btn-primary"><i class="fas fa-eye"></i></a>
+                                <a href="{{ route('admin.blogs.reject', $blog->id)}}" class="btn btn-primary"><i class="fas fa-eye-slash"></i></a>
+
                             </td>
                         </tr>
                     @endforeach

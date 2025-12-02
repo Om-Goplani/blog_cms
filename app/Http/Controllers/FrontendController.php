@@ -12,6 +12,7 @@ class FrontendController extends Controller
     public function index() {
         $blogs = Blog::with('author')
         ->search()
+        ->whereNull('rejectedBlogs')
         ->published()
         ->orderBy('published_at', 'desc')
         ->simplePaginate(3);

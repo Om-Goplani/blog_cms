@@ -18,8 +18,9 @@ return new class extends Migration
             $table->string('title');
             $table->string('excerpt');
             $table->longtext('body');
-            $table->string('image_path');
+        $table->string('image_path');
             $table->timestamp('published_at')->nullable();
+            $table->timestamp('rejectedBlogs')->nullable();
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('category_id');
             $table->softDeletes();

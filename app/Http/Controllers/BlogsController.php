@@ -21,7 +21,7 @@ class BlogsController extends Controller
     public function index() {
 
         $authUser = auth()->user();
-        if($authUser->isAdmin()) {
+        if($authUser->isAdmin() || $authUser->isSuperAdmin()) {
             $blogs = Blog::with('category')->latest()->paginate(10);
         }
         else
@@ -123,6 +123,25 @@ class BlogsController extends Controller
 
         session()->flash('success', 'Blog Restored Successfully..');
         return redirect(route('admin.blogs.index'));
+
+    }
+
+    public function approve(int $blogId) {
+        $blog = Blog::find($blogId);
+        $blog->rejectedBlogs = null;
+        $blog->save();
+        return redirect()->back()->withSuccess('published!');
+
+    }
+
+    public function reject(int $blogId) {
+        $blog = Blog::find($blogId);
+        $blog->rejectedBlogs = date('Y-m-d H:i:s');
+        $blog->save();
+        return redirect()->back()->withSuccess('Rejected Blog');
+
+        // session()->flash('success', 'Blog Rejected Successfully..');
+        // return redirect(route('admin.blogs.index'));
 
     }
 }
