@@ -52,4 +52,7 @@ class User extends Authenticatable
     public function isOwner(Blog $blog): bool {
         return $this->id === $blog->user_id;
     }
+    public function isSuperAdmin(): bool {
+        return $this->role === "super_admin";
+    }
 }
