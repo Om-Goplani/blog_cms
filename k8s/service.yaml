@@ -1,0 +1,11 @@
+kind: Service
+metadata:
+  name: laravel-app
+spec:
+  selector:
+    app: laravel
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: ClusterIP
